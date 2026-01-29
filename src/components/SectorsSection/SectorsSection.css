@@ -1,0 +1,178 @@
+:root {
+    --primary: #5b89c9;
+    --primary-dark: #4a78b8;
+    --text-dark: #1a1a1a;
+    --text-muted: #555;
+    --bg-light: #f8fafc;
+}
+
+/* Wrapper */
+.sectors-wrapper {
+    padding: 100px 6%;
+    background-color: var(--bg-light);
+    direction: rtl;
+    overflow: hidden;
+}
+
+/* Header */
+.sectors-header {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.main-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+}
+
+.sub-header {
+    max-width: 600px;
+    margin: auto;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+/* Grid */
+.sectors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* Card */
+.sector-card {
+    background: #fff;
+    border-radius: 22px;
+    padding: 45px 30px;
+    text-align: right;
+    transition: 0.4s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.sector-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(91, 137, 201, 0.18);
+}
+
+/* Icon */
+.sector-icon {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 25px;
+    background: rgba(91, 137, 201, 0.12);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.4s ease;
+}
+
+.sector-card:hover .sector-icon {
+    transform: scale(1.1);
+    background: rgba(91, 137, 201, 0.18);
+}
+
+.sector-icon img {
+    width: 48px;
+}
+
+/* Text */
+.sector-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+}
+
+.sector-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+/* ===== Simple Right Link ===== */
+.sector-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 15px;
+    margin-right: auto;
+    color: var(--primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.sector-link .arrow {
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.sector-link:hover {
+    color: var(--primary-dark);
+}
+
+.sector-link:hover .arrow {
+    transform: translateX(-6px);
+}
+
+/* يظهر بهدوء مع الكارد */
+.sector-card .sector-link {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.sector-card:hover .sector-link {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== Scroll Animations ===== */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 0.9s ease;
+}
+
+.animate-on-scroll.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fade-up {
+    transform: translateY(50px);
+}
+
+.delay-1 {
+    transition-delay: 0.1s;
+}
+
+.delay-2 {
+    transition-delay: 0.25s;
+}
+
+.delay-3 {
+    transition-delay: 0.4s;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .sectors-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .sectors-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main-title {
+        font-size: 2.2rem;
+    }
+}

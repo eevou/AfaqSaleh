@@ -1,0 +1,293 @@
+.questions-container {
+    width: 100%;
+    padding: 80px 10%;
+    background: linear-gradient(135deg, #f9f9f9 0%, #ffffff 50%, #f5f7fa 100%);
+    direction: rtl;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ================= Decorative Elements ================= */
+.decorative-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(100, 149, 237, 0.08), rgba(91, 137, 201, 0.05));
+    pointer-events: none;
+    animation: float 8s ease-in-out infinite;
+}
+
+.circle-1 {
+    width: 300px;
+    height: 300px;
+    top: -100px;
+    right: 5%;
+}
+
+.circle-2 {
+    width: 200px;
+    height: 200px;
+    bottom: -50px;
+    left: 10%;
+    animation-delay: 2s;
+}
+
+.decorative-dots {
+    position: absolute;
+    top: 15%;
+    left: 5%;
+    width: 80px;
+    height: 80px;
+    background-image: radial-gradient(circle, rgba(100, 149, 237, 0.15) 2px, transparent 2px);
+    background-size: 15px 15px;
+    animation: fadeInOut 4s ease-in-out infinite;
+}
+
+/* ================= Animations ================= */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-20px) scale(1.05);
+    }
+}
+
+@keyframes fadeInOut {
+
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.questions-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 60px;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.questions-content.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================= Text Side ================= */
+.questions-text-side {
+    flex: 1;
+}
+
+.questions-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateX(30px);
+    animation: slideInRight 0.8s ease-out forwards;
+}
+
+@keyframes slideInRight {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ================= Question Items ================= */
+.question-item {
+    background: #fff;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    opacity: 0;
+    transform: translateX(50px);
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    position: relative;
+}
+
+.animate-in .question-item {
+    animation: slideInItem 0.6s ease forwards;
+}
+
+@keyframes slideInItem {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.question-item:hover {
+    transform: translateX(-5px);
+    box-shadow: 0 8px 25px rgba(100, 149, 237, 0.2);
+}
+
+.question-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 28px;
+}
+
+.question-box {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.icon-box {
+    min-width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, #6495ed, #5b89c9);
+    color: #fff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ================= Image Side ================= */
+.questions-image-side {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    height: 550px;
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+.animate-in .questions-image-side {
+    animation: scaleIn 0.8s ease forwards;
+}
+
+@keyframes scaleIn {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.blue-bg-shape {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 100%;
+    background: linear-gradient(135deg, #5b89c9, #4a7ab8);
+}
+
+.logo-card {
+    margin-top: 7rem;
+    height: 60%;
+    background: #fff;
+    padding: 45px;
+    border-radius: 20px;
+    text-align: center;
+    margin-left: 60px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: visible;
+}
+
+.logo-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(100, 149, 237, 0.25);
+}
+
+.main-logo {
+    width: 200px;
+    margin-bottom: 40px;
+}
+
+.contact-info {
+    background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+    color: #fff;
+    padding: 18px 25px 18px 55px;
+    border-radius: 12px;
+    position: relative;
+    min-height: 70px;
+    overflow: visible;
+}
+
+.call-text {
+    font-size: 0.75rem;
+    color: #aaa;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.phone-number {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.contact-icon {
+    position: absolute;
+    top: 50%;
+    left: 18px;
+    transform: translateY(-50%);
+    font-size: 1.4rem;
+    animation: ring 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes ring {
+
+    0%,
+    100% {
+        transform: translateY(-50%) rotate(0);
+    }
+
+    20% {
+        transform: translateY(-50%) rotate(10deg);
+    }
+
+    40% {
+        transform: translateY(-50%) rotate(-10deg);
+    }
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 768px) {
+    .questions-content {
+        flex-direction: column-reverse;
+    }
+
+    .questions-image-side {
+        height: 450px;
+    }
+
+    .logo-card {
+        margin-left: 0;
+        margin-top: 4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-info {
+        padding: 16px 20px 16px 50px;
+    }
+
+    .phone-number {
+        font-size: 1.1rem;
+    }
+
+    .contact-icon {
+        font-size: 1.3rem;
+        left: 15px;
+    }
+}
